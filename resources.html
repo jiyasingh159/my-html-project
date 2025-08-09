@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resources — Campus Care</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- header re-used -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <h1><a href="index.html">Campus Care</a></h1>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="resources.html" class="active">Resources</a>
+        <a href="assessment.html">Self-Check</a>
+        <a href="counseling.html">Counseling</a>
+        <a href="events.html">Events</a>
+      </nav>
+      <button class="hambtn" id="hambtn2">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <h2>Resources & Helplines</h2>
+      <p class="muted">A curated list of articles, helplines and guides.</p>
+
+      <div class="res-grid">
+        <div class="res-card">
+          <h4>Helplines</h4>
+          <ul>
+            <li>24/7 Crisis Line: <a href="tel:+911234567890">+91 12345 67890</a></li>
+            <li>Campus Counselling: counselling@uni.edu</li>
+          </ul>
+        </div>
+
+        <div class="res-card">
+          <h4>Self-help Guides</h4>
+          <ul>
+            <li><a href="#">Coping with anxiety</a></li>
+            <li><a href="#">Grounding exercises</a></li>
+            <li><a href="#">Mindfulness for beginners</a></li>
+          </ul>
+        </div>
+
+        <div class="res-card">
+          <h4>External support</h4>
+          <ul>
+            <li><a href="#">Local mental health centres</a></li>
+            <li><a href="#">Free online therapy platforms</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section small">
+      <h3>Confidentiality & Privacy</h3>
+      <p class="muted">All counselling sessions respect privacy. Anonymous chat is available in non-crisis situations.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© Campus Care</div>
+      <div><a href="index.html">Home</a> · <a href="assessment.html">Self-Check</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('hambtn2').addEventListener('click', ()=> document.querySelector('.main-nav').classList.toggle('open'));
+  </script>
+</body>
+</html>

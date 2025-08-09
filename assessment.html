@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Self-Assessment — Campus Care</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand"><h1><a href="index.html">Campus Care</a></h1></div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="assessment.html" class="active">Self-Check</a>
+        <a href="counseling.html">Counselling</a>
+        <a href="events.html">Events</a>
+      </nav>
+      <button class="hambtn" id="hambtn3">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <h2>Quick Mental Health Check (5–7 minutes)</h2>
+      <p class="muted">This is a screener designed to help you reflect. It is not a diagnosis. For urgent help, call the crisis line.</p>
+
+      <form id="quiz" class="quiz">
+        <div class="q">
+          <p>1. Over the past 2 weeks, how often have you felt little interest or pleasure in doing things?</p>
+          <label><input name="q1" type="radio" value="0" checked> Not at all</label>
+          <label><input name="q1" type="radio" value="1"> Several days</label>
+          <label><input name="q1" type="radio" value="2"> More than half the days</label>
+          <label><input name="q1" type="radio" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="q">
+          <p>2. Over the past 2 weeks, how often have you felt down, depressed, or hopeless?</p>
+          <label><input name="q2" type="radio" value="0" checked> Not at all</label>
+          <label><input name="q2" type="radio" value="1"> Several days</label>
+          <label><input name="q2" type="radio" value="2"> More than half the days</label>
+          <label><input name="q2" type="radio" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="q">
+          <p>3. Over the past 2 weeks, how often have you felt nervous, anxious, or on edge?</p>
+          <label><input name="q3" type="radio" value="0" checked> Not at all</label>
+          <label><input name="q3" type="radio" value="1"> Several days</label>
+          <label><input name="q3" type="radio" value="2"> More than half the days</label>
+          <label><input name="q3" type="radio" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="q">
+          <p>4. Over the past 2 weeks, how often have you had trouble sleeping or sleeping too much?</p>
+          <label><input name="q4" type="radio" value="0" checked> Not at all</label>
+          <label><input name="q4" type="radio" value="1"> Several days</label>
+          <label><input name="q4" type="radio" value="2"> More than half the days</label>
+          <label><input name="q4" type="radio" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="q">
+          <p>5. Over the past 2 weeks, how often have you had difficulty concentrating?</p>
+          <label><input name="q5" type="radio" value="0" checked> Not at all</label>
+          <label><input name="q5" type="radio" value="1"> Several days</label>
+          <label><input name="q5" type="radio" value="2"> More than half the days</label>
+          <label><input name="q5" type="radio" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn primary" type="button" id="calc">Get my result</button>
+          <button class="btn outline" type="reset">Reset</button>
+        </div>
+
+        <div id="result" class="result" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© Campus Care</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('hambtn3').addEventListener('click', ()=> document.querySelector('.main-nav').classList.toggle('open'));
+
+    document.getElementById('calc').addEventListener('click', ()=> {
+      const vals = [1,2,3,4,5].map(i => Number(document.querySelector('input[name="q'+i+'"]:checked').value));
+      const score = vals.reduce((a,b)=>a+b,0);
+      const r = document.getElementById('result');
+      let text = '';
+      if (score <= 3) {
+        text = '<strong>Low</strong> — your responses suggest mild/no major concern. Practice self-care and check back later.';
+      } else if (score <= 7) {
+        text = '<strong>Moderate</strong> — consider reaching out to a counselor or trusted person.';
+      } else {
+        text = '<strong>High</strong> — we recommend booking a counselling session soon and contacting emergency help if needed.';
+      }
+      r.innerHTML = `<div class="result-box"><p>Score: <strong>${score}</strong></p><p>${text}</p><p class="muted small">This is a screening tool, not a diagnosis.</p></div>`;
+    });
+  </script>
+</body>
+</html>

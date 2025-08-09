@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mental Health Support — Students</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="logo" class="logo" onerror="this.style.display='none'">
+        <div>
+          <h1>Campus Care</h1>
+          <p class="tag">Mental health support for students</p>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="assessment.html">Self-Check</a>
+        <a href="counseling.html">Counseling</a>
+        <a href="events.html">Events</a>
+      </nav>
+      <button class="hambtn" id="hambtn" aria-label="menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <h2>You’re not alone</h2>
+          <p>Free, confidential support for students — self-checks, counsellor booking, crisis help, guides and community resources.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="assessment.html">Take a quick self-check</a>
+            <a class="btn outline" href="counseling.html">Book a counselling session</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Quick Help</h3>
+          <ul class="fast-links">
+            <li><strong>24/7 Crisis Line:</strong> <a href="tel:+911234567890">+91 12345 67890</a></li>
+            <li><strong>University Counselling:</strong> counselling@uni.edu</li>
+            <li><a href="resources.html">Find nearby support centres</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="features wrap">
+      <h3>What we offer</h3>
+      <div class="grid-3">
+        <article class="card">
+          <h4>Self-assessment</h4>
+          <p>Short, validated screenings you can complete in 5 minutes.</p>
+          <a href="assessment.html" class="small-link">Start self-check →</a>
+        </article>
+
+        <article class="card">
+          <h4>Confidential counselling</h4>
+          <p>Book 1:1 sessions or join group support; privacy respected.</p>
+          <a href="counseling.html" class="small-link">Book a session →</a>
+        </article>
+
+        <article class="card">
+          <h4>Resources & workshops</h4>
+          <p>Articles, coping strategies, and scheduled events for wellbeing.</p>
+          <a href="resources.html" class="small-link">Explore resources →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap spotlight">
+      <div class="spot-left">
+        <h4>Confidential & anonymous options</h4>
+        <p>You can choose anonymous chat, or email-based counselling — your privacy is central.</p>
+      </div>
+      <div class="spot-right">
+        <h4>Urgent? Get immediate help</h4>
+        <p>If you are in danger or think you might harm yourself, please call emergency services or the crisis line above immediately.</p>
+        <a class="btn danger" href="tel:+911234567890">Call Crisis Line</a>
+      </div>
+    </section>
+
+    <section class="wrap latest">
+      <h3>Latest articles</h3>
+      <div class="grid-3">
+        <article class="article-card">
+          <h5>Managing exam stress</h5>
+          <p class="muted">Practical strategies for the next 48 hours.</p>
+        </article>
+        <article class="article-card">
+          <h5>Improving sleep</h5>
+          <p class="muted">A simple sleep hygiene checklist.</p>
+        </article>
+        <article class="article-card">
+          <h5>Peer support groups</h5>
+          <p class="muted">How to start or join one on campus.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p>Campus Care — mental health support for students</p>
+        <p class="small muted">Confidential service. For life-threatening emergencies call local emergency services.</p>
+      </div>
+      <div class="footer-links">
+        <a href="resources.html">Resources</a>
+        <a href="counseling.html">Counselling</a>
+        <a href="assessment.html">Self-Check</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // mobile menu
+    const hambtn = document.getElementById('hambtn');
+    const nav = document.querySelector('.main-nav');
+    hambtn.addEventListener('click', ()=> nav.classList.toggle('open'));
+  </script>
+</body>
+</html>

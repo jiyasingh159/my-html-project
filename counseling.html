@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Counseling — Campus Care</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand"><h1><a href="index.html">Campus Care</a></h1></div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="assessment.html">Self-Check</a>
+        <a href="counseling.html" class="active">Counseling</a>
+        <a href="events.html">Events</a>
+      </nav>
+      <button class="hambtn" id="hambtn4">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <h2>Book a counselling session</h2>
+      <p class="muted">Sessions are free for enrolled students. Choose anonymous mode if preferred.</p>
+
+      <form id="bookForm" class="form-grid">
+        <label>
+          Name (optional for anonymous):
+          <input name="name" type="text" placeholder="Your name">
+        </label>
+        <label>
+          Department:
+          <input name="dept" type="text" placeholder="e.g. Computer Science">
+        </label>
+        <label>
+          Preferred date:
+          <input name="date" type="date">
+        </label>
+        <label>
+          Mode:
+          <select name="mode">
+            <option>In-person</option>
+            <option>Online (video)</option>
+            <option>Anonymous chat</option>
+          </select>
+        </label>
+        <label class="full">
+          Short note (optional):
+          <textarea name="note" rows="4"></textarea>
+        </label>
+
+        <div class="form-actions full">
+          <button class="btn primary" type="button" id="bookBtn">Request Session</button>
+          <button class="btn outline" type="reset">Reset</button>
+        </div>
+      </form>
+
+      <div id="bookMsg" class="muted small" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">© Campus Care</div>
+  </footer>
+
+  <script>
+    document.getElementById('hambtn4').addEventListener('click', ()=> document.querySelector('.main-nav').classList.toggle('open'));
+    document.getElementById('bookBtn').addEventListener('click', ()=> {
+      const form = document.forms['bookForm'];
+      // simple demo persistence in sessionStorage
+      const reqs = JSON.parse(sessionStorage.getItem('bookings')||'[]');
+      const data = { name: form.name.value||'Anonymous', dept: form.dept.value, date: form.date.value, mode: form.mode.value, note: form.note.value, ts: Date.now() };
+      reqs.push(data);
+      sessionStorage.setItem('bookings', JSON.stringify(reqs));
+      document.getElementById('bookMsg').textContent = 'Request submitted. You will receive an email confirmation (demo).';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
